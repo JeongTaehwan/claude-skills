@@ -64,6 +64,9 @@ for i, line in enumerate(open(p, encoding="utf-8"), 1):
 sys.exit(1 if bad else 0)
 PY
 
+echo "==> 문서 경로 · 개수"
+python3 scripts/check_docs.py || exit 1
+
 echo "==> 가드 훅 동작"
 g() { printf '%s' "$2" | CLAUDE_GUARD_OFF=0 sh "hooks/$1" >/dev/null 2>&1 && echo 0 || echo $?; }
 [ "$(g guard-bash.sh '{"tool_input":{"command":"git push origin main"},"cwd":"/"}')" = 2 ] || { echo "FAIL guard-bash: main push 를 못 막음"; exit 1; }
