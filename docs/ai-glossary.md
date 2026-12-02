@@ -10,10 +10,10 @@
 
 ## 품질 — 사람이 코드를 안 봐도 기계가 잡게
 
-### CI/CD ✅ CI 는 로컬 · ⬜ 원격
+### CI/CD ✅ CI 는 로컬 · 🟡 원격
 - **뜻**: 바꿀 때마다 검사(CI)와 배포(CD)를 사람 손 없이 자동으로 돌리는 것.
 - **비유**: 공장 컨베이어 끝의 자동 검수대. 불량은 포장 전에 걸러진다.
-- **이 저장소**: `verify.sh` 가 CI 게이트다. `hooks/verify-on-stop.sh` 가 Claude 응답마다 돌리고, `Dockerfile` 빌드 마지막에도 돈다. 배포는 `sync.sh` 를 사람이 직접 돌린다. **GitHub Actions 같은 원격 CI 는 없다** — 훅을 등록하지 않은 컴퓨터의 변경은 검사 없이 PR 에 올라갈 수 있다.
+- **이 저장소**: `verify.sh` 가 CI 게이트다. `hooks/verify-on-stop.sh` 가 Claude 응답마다 돌리고, `Dockerfile` 빌드 마지막에도 돈다. 배포는 `sync.sh` 를 사람이 직접 돌린다. 원격 CI 는 `.github/workflows/verify.yml` 이 PR 마다 `verify.sh` 를 돌린다. **다만 브랜치 보호에서 필수 검사로 지정하기 전까지는** 실패해도 머지를 막지 못한다.
 
 ### 정적 분석 ✅
 - **뜻**: 코드를 실행하지 않고 읽기만 해서 규칙 위반·구문 오류를 찾는 것.
@@ -112,6 +112,6 @@
 
 | # | 무엇 | 왜 에러를 줄이나 | 넣으려면 어디를 고치나 |
 |---|---|---|---|
-| 1 | **원격 CI** | 지금 `verify.sh` 는 훅을 등록한 컴퓨터에서만 자동으로 돌아서, 훅이 없는 곳의 변경은 검사 없이 머지될 수 있다 — PR 마다 서버에서 돌리면 빠짐없이 막힌다. | `.github/workflows/verify.yml` 새로 만들기 (PR 이벤트에서 `./verify.sh`), GitHub 브랜치 보호에서 그 검사를 필수로 지정 |
+| 1 | **원격 CI** | 지금 `verify.sh` 는 훅을 등록한 컴퓨터에서만 자동으로 돌아서, 훅이 없는 곳의 변경은 검사 없이 머지될 수 있다 — PR 마다 서버에서 돌리면 빠짐없이 막힌다. 워크플로 `.github/workflows/verify.yml` 은 있다. 남은 것: GitHub 브랜치 보호에서 그 검사를 필수로 지정 |
 | 2 | **TDD (테스트 먼저)** | 테스트가 없는 `scripts/*.py`·`plugins/eng-toolkit/skills/skill-forge/scripts/lint_skills.py` 는 고쳐도 깨진 걸 아무도 모른다 — 테스트를 먼저 쓰면 "됐다"가 사람 눈이 아니라 통과로 판정된다. | `plugins/eng-toolkit/agents/developer.md` 와 `plugins/eng-toolkit/skills/role-isolation-pipeline/SKILL.md` [5] 단계에 "실패 테스트 먼저" 추가, `scripts/*_test.py` 를 만들고 `verify.sh` 에 단계 추가 |
 | 3 | **작은 PR** | diff 가 작을수록 리뷰어(사람·검증 AI 모두)가 끝까지 읽어서 놓치는 결함이 줄어든다. | 1번의 CI 워크플로나 `verify.sh` 에 main 대비 변경 줄 수 상한 검사 추가, 넘으면 쪼개라고 실패 |

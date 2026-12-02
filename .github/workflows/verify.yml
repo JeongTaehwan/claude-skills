@@ -1,0 +1,19 @@
+# 원격 CI — 훅을 등록하지 않은 컴퓨터에서 올라온 변경도 verify.sh 를 거치게 한다.
+# 필수 검사로 만들려면 GitHub 브랜치 보호에서 "verify" 를 required 로 지정한다.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: ./verify.sh
