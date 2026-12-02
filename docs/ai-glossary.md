@@ -60,7 +60,7 @@
 ### 멀티에이전트 오케스트레이션 ✅
 - **뜻**: 역할이 다른 여러 AI 에이전트에게 일을 나눠 맡기고 순서·병렬을 조율하는 것.
 - **비유**: 현장 소장이 목수·전기·도배 기사에게 공정 순서대로 일을 넘기는 것.
-- **이 저장소**: 역할 에이전트 `plugins/eng-toolkit/agents/*.md` (9개, 2026-12-02 기준) (모델이 역할마다 고정), 기획서·프로토타입을 병렬로 돌리는 `plugins/eng-toolkit/skills/project-flow/references/kickoff.md`.
+- **이 저장소**: 역할 에이전트 `plugins/eng-toolkit/agents/*.md` (9개 · 2026-12-02 기준, 모델은 역할마다 고정), 기획서·프로토타입을 병렬로 돌리는 `plugins/eng-toolkit/skills/project-flow/references/kickoff.md`.
 
 ### Tool Use (도구 사용) ✅
 - **뜻**: 모델이 직접 계산·검색하지 않고 정해진 도구(함수·스크립트)를 불러 결과만 받는 것.
