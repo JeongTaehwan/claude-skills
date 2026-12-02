@@ -15,6 +15,8 @@
 | 수명 | 사용 횟수 집계, 스킬 자동 생성, 모델별 0 베이스 가지치기 | `skill-forge` · `profiles/` · `evals/` |
 | 화면 | 위 숫자를 탭으로 보는 단일 HTML | `scripts/dashboard.py` |
 
+이 방식들을 개발자 용어(CI/CD·Evals·가드레일 등 18개)로 부르는 법과 이 저장소의 해당 파일은 [docs/ai-glossary.md](docs/ai-glossary.md).
+
 15개 보완 항목을 무엇을 어디에 했는지로 정리한 것은 [docs/improvement-plan.md](docs/improvement-plan.md).
 
 ## 작성 규약 — 모든 스킬이 지킨다
