@@ -12,7 +12,7 @@
 | 근거 | 10개 도메인 1차 자료 536개, 전부 코드 예시 포함. 개념 147개·관계 5종의 온톨로지 | `software-reference-library` |
 | 분업 | 역할마다 모델이 고정된 에이전트 9개 | `plugins/eng-toolkit/agents/` |
 | 강제 | 판단 없이 막을 규칙은 훅으로 | `hooks/` |
-| 수명 | 사용 횟수 집계, 스킬 자동 생성, 모델별 0 베이스 가지치기 | `skill-forge` · `profiles/` · `evals/` |
+| 수명 | 사용 횟수 집계, 스킬 자동 생성, 평가 케이스 작성, 모델별 0 베이스 가지치기 | `skill-forge` · `eval-authoring` · `profiles/` · `evals/` |
 | 화면 | 위 숫자를 탭으로 보는 단일 HTML | `scripts/dashboard.py` |
 
 이 방식들을 개발자 용어(CI/CD·Evals·가드레일 등 18개)로 부르는 법과 이 저장소의 해당 파일은 [docs/ai-glossary.md](docs/ai-glossary.md).
@@ -256,7 +256,7 @@ git clone https://github.com/JeongTaehwan/claude-skills.git
 cd claude-skills && ./sync.sh
 ```
 
-또는 Claude Code 마켓플레이스로 등록해서 쓸 수도 있다 — 이 저장소가 `.claude-plugin/marketplace.json`을 갖고 있으므로 마켓플레이스로 추가한 뒤 `eng-toolkit` 플러그인을 설치하면 스킬 13개와 에이전트 9개가 따라온다(플러그인 에이전트는 `eng-toolkit:planner` 처럼 불린다). 이 경로에서도 `memory/CLAUDE.md`는 별도로 복사해야 한다.
+또는 Claude Code 마켓플레이스로 등록해서 쓸 수도 있다 — 이 저장소가 `.claude-plugin/marketplace.json`을 갖고 있으므로 마켓플레이스로 추가한 뒤 `eng-toolkit` 플러그인을 설치하면 스킬 14개와 에이전트 9개가 따라온다(플러그인 에이전트는 `eng-toolkit:planner` 처럼 불린다). 이 경로에서도 `memory/CLAUDE.md`는 별도로 복사해야 한다.
 
 ### 도커로
 
@@ -337,7 +337,7 @@ python3 scripts/skill-eval.py --model <모델> --dry-run          # 계획만 (�
 ANTHROPIC_API_KEY=… python3 scripts/skill-eval.py --model <모델> --repeat 3
 ```
 
-조건 A(스킬 없음)와 조건 B(그 스킬 하나만)를 빈 설정 디렉터리에서 돌려 이 컴퓨터의 다른 스킬·CLAUDE.md 가 섞이지 않게 한다. B 가 A 보다 나으면서 오발동이 0이면 "유지", 아니면 "빼기 후보". 결과는 `reports/evals/` 에 남고 **프로필 반영은 사람이 한다.** 주간 점검이 새 모델을 찾으면 `models.json` 에 base 로 등록하고 계획을 리포트에 붙인다. 호출마다 비용이 들어 실행은 자동으로 하지 않는다.
+조건 A(스킬 없음)와 조건 B(그 스킬 하나만)를 빈 설정 디렉터리에서 돌려 이 컴퓨터의 다른 스킬·CLAUDE.md 가 섞이지 않게 한다. B 가 A 보다 나으면서 오발동이 0이면 "유지", 아니면 "빼기 후보". 그래서 케이스의 `expect` 는 스킬 없이도 나오는 말이면 아무것도 재지 못한다 — 케이스 쓰는 법은 `eval-authoring` 스킬, 형식 검사는 `verify.sh` 의 "평가 케이스" 단계(`lint_evals.py`)가 맡는다. 결과는 `reports/evals/` 에 남고 **프로필 반영은 사람이 한다.** 주간 점검이 새 모델을 찾으면 `models.json` 에 base 로 등록하고 계획을 리포트에 붙인다. 호출마다 비용이 들어 실행은 자동으로 하지 않는다.
 
 ## 토큰이 어디로 갔는지 보기
 
