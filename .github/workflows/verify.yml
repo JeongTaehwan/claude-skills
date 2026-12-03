@@ -7,6 +7,10 @@ on:
   push:
     branches: [main]
 
+# 검사만 한다. 저장소 기본 토큰이 쓰기 권한이어도 읽기로 낮춘다.
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest

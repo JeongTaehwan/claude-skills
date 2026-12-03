@@ -30,9 +30,15 @@ EXT = (".md", ".py", ".sh", ".json", ".jsonl", ".yml", ".yaml")
 
 
 def is_path(tok):
-    if tok.startswith("-") or "(" in tok:
+    # `CI/CD`·`main/develop`·URL 을 경로로 오인하지 않는다. 확장자도 끝 `/` 도 없는
+    # 토큰은 첫 세그먼트가 실제 디렉터리일 때만 경로로 본다.
+    if tok.startswith("-") or "(" in tok or "://" in tok:
         return False
-    return "/" in tok or tok.endswith(EXT) or tok == "Dockerfile"
+    if tok.endswith(EXT) or tok == "Dockerfile":
+        return True
+    if "/" not in tok:
+        return False
+    return tok.endswith("/") or os.path.isdir(tok.split("/", 1)[0])
 
 
 def check(doc):

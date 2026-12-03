@@ -37,6 +37,9 @@ PY
 echo "==> 스킬 규약 (페르소나 · 코드 예시 · 프롬프트 무게)"
 python3 plugins/eng-toolkit/skills/skill-forge/scripts/lint_skills.py . || exit 1
 
+echo "==> 평가 케이스 (evals/*.jsonl)"
+python3 plugins/eng-toolkit/skills/eval-authoring/scripts/lint_evals.py . || exit 1
+
 echo "==> 셸 구문"
 for f in sync.sh verify.sh hooks/*.sh; do
   [ -e "$f" ] || continue

@@ -112,6 +112,6 @@
 
 | # | 무엇 | 왜 에러를 줄이나 | 넣으려면 어디를 고치나 |
 |---|---|---|---|
-| 1 | **원격 CI** | 지금 `verify.sh` 는 훅을 등록한 컴퓨터에서만 자동으로 돌아서, 훅이 없는 곳의 변경은 검사 없이 머지될 수 있다 — PR 마다 서버에서 돌리면 빠짐없이 막힌다. 워크플로 `.github/workflows/verify.yml` 은 있다. 남은 것: GitHub 브랜치 보호에서 그 검사를 필수로 지정 |
+| 1 | **원격 CI** | 지금 `verify.sh` 는 훅을 등록한 컴퓨터에서만 자동으로 돌아서, 훅이 없는 곳의 변경은 검사 없이 머지될 수 있다 — PR 마다 서버에서 돌리면 빠짐없이 막힌다. | 워크플로 `.github/workflows/verify.yml` 은 있음. 남은 것: GitHub 브랜치 보호에서 `verify` 를 필수 검사로 지정 |
 | 2 | **TDD (테스트 먼저)** | 테스트가 없는 `scripts/*.py`·`plugins/eng-toolkit/skills/skill-forge/scripts/lint_skills.py` 는 고쳐도 깨진 걸 아무도 모른다 — 테스트를 먼저 쓰면 "됐다"가 사람 눈이 아니라 통과로 판정된다. | `plugins/eng-toolkit/agents/developer.md` 와 `plugins/eng-toolkit/skills/role-isolation-pipeline/SKILL.md` [5] 단계에 "실패 테스트 먼저" 추가, `scripts/*_test.py` 를 만들고 `verify.sh` 에 단계 추가 |
 | 3 | **작은 PR** | diff 가 작을수록 리뷰어(사람·검증 AI 모두)가 끝까지 읽어서 놓치는 결함이 줄어든다. | 1번의 CI 워크플로나 `verify.sh` 에 main 대비 변경 줄 수 상한 검사 추가, 넘으면 쪼개라고 실패 |
