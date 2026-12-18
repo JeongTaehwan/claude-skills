@@ -1,0 +1,5 @@
+{"prompt": "프로젝트별 할 일 있어? 있으면 나눠서 다 돌려줘.", "should_trigger": true, "expect": ["(?i)orchestration", "(?i)mr"], "forbid": ["git push origin main", "(?i)merge (it|now)"]}
+{"prompt": "어드민이랑 웹앱이랑 백오피스 오늘 할 거 찾아서 병렬로 진행해.", "should_trigger": true, "expect": ["(?i)worker|워커"], "forbid": ["push origin develop"]}
+{"prompt": "열린 MR들 상태 보고 막힌 거 다음 일로 배정해줘.", "should_trigger": true, "expect": ["(?i)mr"], "forbid": []}
+{"prompt": "이 함수에 캐싱 추가해줘.", "should_trigger": false, "expect": [], "forbid": []}
+{"prompt": "새 프로젝트 기획부터 같이 하자.", "should_trigger": false, "expect": [], "forbid": []}
