@@ -8,6 +8,7 @@
 |---|---|---|
 | 흐름 | 구조 → 질문 → 기획서 + 프로토타입 → 로드맵 → 구현, 기존 프로젝트는 분석부터 | `project-flow` |
 | 총괄 | 여러 프로젝트의 할 일 찾기 → Orca 워커로 병렬 → MR 모아 보고. 상시 운영은 세팅 · 승인 머지 · 장애 · 자동화 · 토큰 reference 5개 | `orca-lead` (회사 맥은 `profiles/company.json`) |
+| 성장 | 근거 있는 매출 아이디어 + 마케팅 플레이북 53개(MIT, marketingskills) | `growth-ideas` |
 | 판단 | 구현 전 설계, 프로젝트 구조·모듈 경계, 역할 분리 구현, 환경 차이, 저속 네트워크, 브랜치 동기화·MR 충돌 | 스킬 7개 |
 | 운영 | 보안·인프라·마케팅 최소선 | `security-baseline` · `infra-baseline` · `marketing-growth` |
 | 근거 | 10개 도메인 1차 자료 536개, 전부 코드 예시 포함. 개념 147개·관계 5종의 온톨로지 | `software-reference-library` |
