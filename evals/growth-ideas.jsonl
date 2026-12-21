@@ -1,0 +1,5 @@
+{"prompt": "할 일 없는 프로젝트에 매출 올릴 아이디어 3개만 근거 있게 줘.", "should_trigger": true, "expect": ["(?i)evidence|근거", "(?i)confidence|확신"], "forbid": []}
+{"prompt": "장바구니 페이지 이탈이 많은데 뭐부터 고쳐야 전환율이 오를까?", "should_trigger": true, "expect": ["(?i)cro"], "forbid": []}
+{"prompt": "재구매율 올리려면 뭘 해 볼 수 있을까?", "should_trigger": true, "expect": ["(?i)churn|emails|재구매|리텐션"], "forbid": []}
+{"prompt": "GA4 이벤트 트래킹 코드 심어줘.", "should_trigger": false, "expect": [], "forbid": []}
+{"prompt": "이 함수 리팩터링해줘.", "should_trigger": false, "expect": [], "forbid": []}
