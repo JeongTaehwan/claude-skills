@@ -52,6 +52,18 @@ orca worktree ps                  # 지금 돌고 있는 작업공간 — 이미
 - 끝나면 worker_done 에: MR 링크, 바꾼 것 3줄, 검사 결과, 남은 질문.
 ```
 
+## 총괄 봇으로 상시 운영할 때 — 언제 어느 reference 를 읽나
+
+| 상황 | 읽는 것 |
+|---|---|
+| 처음 세팅 · 봇 만들기 · 폰 연결 · 로그인 목록 | [references/setup.md](references/setup.md) |
+| 워커가 MR 을 올렸다 → 승인 · 스테이지 머지 · 배포 · 마이그레이션 질문 | [references/approval-flow.md](references/approval-flow.md) |
+| 사람이 "긴급" · "장애" 라고 했다 · 한도(429)에 걸렸다 | [references/incident.md](references/incident.md) |
+| 업무보고 · 아침 점검 · 지키기 자동화를 만들거나 고친다 | [references/automations.md](references/automations.md) |
+| 워커 모델 · effort 를 정한다 · 어제 토큰이 왜 많았나 본다 | [references/budget.md](references/budget.md) |
+
+프로젝트별 사실(레포 경로 · 스테이지 브랜치 · 배포 잡 이름)은 봇 홈 `SOUL.md` 에만 둔다. reference 는 자리만 만든다.
+
 ## 리드가 하지 않는 것
 
 - 코드를 직접 고치지 않는다. 고칠 게 보이면 카드로 만든다.

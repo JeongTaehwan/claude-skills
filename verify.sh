@@ -93,4 +93,10 @@ echo "==> 구조 스캐너"
 python3 plugins/eng-toolkit/skills/project-structure/scripts/structure_scan_test.py \
   || { echo "FAIL structure_scan_test.py"; exit 1; }
 
+echo "==> orca-lead 스크립트"
+python3 plugins/eng-toolkit/skills/orca-lead/scripts/quick_report_test.py >/dev/null \
+  || { python3 plugins/eng-toolkit/skills/orca-lead/scripts/quick_report_test.py | grep FAIL; exit 1; }
+python3 plugins/eng-toolkit/skills/orca-lead/scripts/usage_by_session_test.py >/dev/null \
+  || { python3 plugins/eng-toolkit/skills/orca-lead/scripts/usage_by_session_test.py | grep FAIL; exit 1; }
+
 echo "==> 통과"
