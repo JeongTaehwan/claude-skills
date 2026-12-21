@@ -2,6 +2,8 @@
   "description": "회사 맥(회사 계정)용. 여러 프로젝트 총괄(orca-lead)과 기존 레포 작업에 쓰는 판단 스킬만. 마케팅·인프라·스킬 제작은 빼서 매 턴 무게를 줄인다. 회사 정보는 각 레포 CLAUDE.md 에만 둔다.",
   "skills": [
     "orca-lead",
+    "marketing-growth",
+    "growth-ideas",
     "implementation-design",
     "main-sync",
     "mr-conflict-resolve",
@@ -12,5 +14,7 @@
     "security-baseline",
     "software-reference-library"
   ],
-  "agents": ["*"]
+  "agents": [
+    "*"
+  ]
 }
